@@ -484,6 +484,8 @@ phEl.innerHTML=[1,0,2].map(i=>show3[i]).map((p,k)=>`<div class="ph"><div class="
 if(!reduce){const order=[1,0,2];let t=0;setInterval(()=>{t++;phEl.querySelectorAll('.ph').forEach((el,k)=>{const L=rot[order[k]];const p=L[t%L.length];const im=el.querySelector('img');im.style.opacity=0;setTimeout(()=>{im.src=p[6];im.alt=p[4];el.querySelector('.ov').innerHTML=`<b>${fmt(p[3])||p[2]}</b>${p[0]} · ${p[1]} ${p[2]}`;im.style.opacity=1},500)})},3200)}
 // --- dynamics ---
 const big=document.getElementById('bigN');
+function fitBig(){big.style.fontSize='';const w=big.parentElement.clientWidth,sw=big.scrollWidth;if(sw>w){big.style.fontSize=(parseFloat(getComputedStyle(big).fontSize)*w/sw*0.97)+'px'}}
+fitBig();addEventListener('resize',fitBig);document.fonts&&document.fonts.ready.then(fitBig);
 const mq=document.getElementById('mq');
 const imgs=posts.slice(0,24).map(p=>`<img src="${p[6]}" alt="" loading="lazy">`);
 const half=n=>imgs.slice(n,n+12).join('');
